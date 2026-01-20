@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aim Trainer - Jogo de Tiro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Aim Trainer</h1>
+            <p>Treine sua mira e entre no Top 10!</p>
+        </header>
+
+        <div class="painel">
+            <div class="info-jogo">
+                <div class="stat">
+                    <span class="label">Pontos</span>
+                    <span class="valor" id="pontos">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Tempo</span>
+                    <span class="valor" id="tempo">30</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Precisão</span>
+                    <span class="valor" id="precisao">0%</span>
+                </div>
+            </div>
+
+            <div class="controles">
+                <input type="text" id="playerName" placeholder="Seu nome" maxlength="20">
+                <button id="btnIniciar">Iniciar Jogo</button>
+            </div>
+
+            <div id="areaJogo">
+                <div id="mira"></div>
+            </div>
+
+            <p class="mensagem" id="mensagemFinal"></p>
+        </div>
+
+        <aside class="placar-sidebar">
+            <h2>🏆 Top 10</h2>
+            <div id="loadingPlacar" class="loading">Carregando...</div>
+            <ol id="listaPlacar"></ol>
+        </aside>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
