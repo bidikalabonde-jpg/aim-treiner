@@ -6,7 +6,7 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #ff4655 0%, #0f1923 100%);
     min-height: 100vh;
     padding: 20px;
     display: flex;
@@ -16,9 +16,9 @@ body {
 
 .container {
     display: grid;
-    grid-template-columns: 1fr 280px;
+    grid-template-columns: 1fr 300px;
     gap: 20px;
-    max-width: 1200px;
+    max-width: 1400px;
     width: 100%;
 }
 
@@ -30,50 +30,87 @@ header {
 }
 
 header h1 {
-    font-size: 2.5rem;
+    font-size: 2.8rem;
     margin-bottom: 5px;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
 }
 
 header p {
     font-size: 1.1rem;
-    opacity: 0.9;
+    opacity: 0.95;
 }
 
 .painel {
     background: white;
     border-radius: 12px;
     padding: 25px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
 }
 
 .info-jogo {
-    display: flex;
-    justify-content: space-around;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
     margin-bottom: 20px;
-    gap: 15px;
 }
 
 .stat {
     text-align: center;
-    background: #f8f9fa;
-    padding: 12px 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 12px;
     border-radius: 8px;
-    flex: 1;
+    border: 2px solid #ff4655;
 }
 
 .stat .label {
     display: block;
-    font-size: 0.85rem;
-    color: #6c757d;
-    margin-bottom: 5px;
+    font-size: 0.8rem;
+    color: #495057;
+    margin-bottom: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
 }
 
 .stat .valor {
     display: block;
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     font-weight: bold;
-    color: #667eea;
+    color: #ff4655;
+}
+
+.configuracoes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.config-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.config-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #495057;
+}
+
+.config-group select {
+    padding: 8px;
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.config-group select:focus {
+    outline: none;
+    border-color: #ff4655;
 }
 
 .controles {
@@ -92,23 +129,26 @@ header p {
 
 #playerName:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: #ff4655;
 }
 
 #btnIniciar {
-    padding: 12px 30px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 12px 35px;
+    background: linear-gradient(135deg, #ff4655 0%, #d32f2f 100%);
     color: white;
     border: none;
     border-radius: 8px;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: transform 0.2s;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 #btnIniciar:hover {
     transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 70, 85, 0.4);
 }
 
 #btnIniciar:active {
@@ -118,19 +158,19 @@ header p {
 #areaJogo {
     position: relative;
     width: 100%;
-    height: 450px;
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    height: 500px;
+    background: linear-gradient(135deg, #0f1923 0%, #1c2a35 100%);
     border-radius: 10px;
     overflow: hidden;
     cursor: crosshair;
-    border: 3px solid #667eea;
+    border: 3px solid #ff4655;
 }
 
 #mira {
     display: none;
     position: absolute;
-    width: 30px;
-    height: 30px;
+    width: 20px;
+    height: 20px;
     pointer-events: none;
     z-index: 1000;
 }
@@ -139,7 +179,7 @@ header p {
 #mira::after {
     content: '';
     position: absolute;
-    background: rgba(255,255,255,0.8);
+    background: rgba(0, 255, 0, 0.8);
 }
 
 #mira::before {
@@ -158,72 +198,104 @@ header p {
 
 .alvo {
     position: absolute;
-    width: 50px;
-    height: 50px;
     border-radius: 50%;
-    background: radial-gradient(circle, #ff4757 0%, #c23616 70%);
-    border: 3px solid white;
     cursor: crosshair;
-    animation: surgir 0.2s ease-out;
-    box-shadow: 0 0 20px rgba(255,71,87,0.6);
+    animation: surgir 0.15s ease-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.alvo.headshot-zone {
+    background: radial-gradient(circle, #ff4655 0%, #d32f2f 70%);
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 25px rgba(255, 70, 85, 0.8);
+}
+
+.alvo.headshot-zone::before {
+    content: '';
+    position: absolute;
+    width: 35%;
+    height: 35%;
+    background: white;
+    border-radius: 50%;
+}
+
+.alvo.headshot-zone::after {
+    content: '';
+    position: absolute;
+    width: 15%;
+    height: 15%;
+    background: #ff4655;
+    border-radius: 50%;
+    z-index: 1;
 }
 
 @keyframes surgir {
     from {
         transform: scale(0);
+        opacity: 0;
     }
     to {
         transform: scale(1);
+        opacity: 1;
     }
 }
 
-.alvo::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 20px;
-    height: 20px;
-    background: white;
-    border-radius: 50%;
+.alvo.tracking {
+    animation: surgir 0.15s ease-out, mover 3s linear;
 }
 
-.alvo::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 8px;
-    height: 8px;
-    background: #ff4757;
-    border-radius: 50%;
+@keyframes mover {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(200px); }
+    100% { transform: translateX(0); }
 }
 
-.mensagem {
-    text-align: center;
+.resultado {
     margin-top: 15px;
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #667eea;
-    min-height: 30px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    min-height: 50px;
+}
+
+.resultado h3 {
+    color: #ff4655;
+    margin-bottom: 10px;
+}
+
+.resultado p {
+    margin: 5px 0;
+    color: #495057;
 }
 
 .placar-sidebar {
     background: white;
     border-radius: 12px;
     padding: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    max-height: 600px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    max-height: 700px;
     overflow-y: auto;
 }
 
 .placar-sidebar h2 {
     text-align: center;
-    color: #667eea;
+    color: #ff4655;
     margin-bottom: 15px;
-    font-size: 1.5rem;
+    font-size: 1.6rem;
+}
+
+.filtro-placar {
+    margin-bottom: 15px;
+}
+
+.filtro-placar select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 0.9rem;
 }
 
 .loading {
@@ -242,26 +314,30 @@ header p {
     padding: 12px;
     margin-bottom: 8px;
     border-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
 }
 
 #listaPlacar li:nth-child(1) {
-    background: linear-gradient(135deg, #f7b733 0%, #fc4a1a 100%);
-    color: white;
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #000;
     font-weight: bold;
 }
 
 #listaPlacar li:nth-child(2) {
-    background: linear-gradient(135deg, #a8a8a8 0%, #7f7f7f 100%);
-    color: white;
+    background: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 100%);
+    color: #000;
 }
 
 #listaPlacar li:nth-child(3) {
-    background: linear-gradient(135deg, #cd7f32 0%, #b8732a 100%);
-    color: white;
+    background: linear-gradient(135deg, #cd7f32 0%, #e5a869 100%);
+    color: #000;
+}
+
+.placar-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
 }
 
 .placar-nome {
@@ -269,19 +345,32 @@ header p {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    font-weight: 600;
+}
+
+.placar-modo {
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    background: rgba(255,70,85,0.2);
+    border-radius: 4px;
+    color: #ff4655;
 }
 
 .placar-score {
     font-weight: bold;
-    margin-left: 10px;
+    color: #ff4655;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
     .container {
         grid-template-columns: 1fr;
     }
 
-    .placar-sidebar {
-        max-height: 400px;
+    .info-jogo {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .configuracoes {
+        grid-template-columns: 1fr;
     }
 }

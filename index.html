@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aim Trainer - Jogo de Tiro</title>
+    <title>Valorant Aim Trainer</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🎯 Aim Trainer</h1>
-            <p>Treine sua mira e entre no Top 10!</p>
+            <h1>🎯 Valorant Aim Trainer</h1>
+            <p>Treine sua mira para Valorant e entre no Top 10!</p>
         </header>
 
         <div class="painel">
@@ -21,28 +21,71 @@
                 </div>
                 <div class="stat">
                     <span class="label">Tempo</span>
-                    <span class="valor" id="tempo">30</span>
+                    <span class="valor" id="tempo">60</span>
                 </div>
                 <div class="stat">
                     <span class="label">Precisão</span>
                     <span class="valor" id="precisao">0%</span>
                 </div>
+                <div class="stat">
+                    <span class="label">Headshots</span>
+                    <span class="valor" id="headshots">0</span>
+                </div>
+            </div>
+
+            <div class="configuracoes">
+                <div class="config-group">
+                    <label for="modoJogo">Modo de treino:</label>
+                    <select id="modoJogo">
+                        <option value="static">Static (Básico)</option>
+                        <option value="flick">Flick Training</option>
+                        <option value="tracking">Tracking</option>
+                        <option value="strafe">Strafe Aim</option>
+                    </select>
+                </div>
+
+                <div class="config-group">
+                    <label for="tamanhoAlvo">Tamanho do alvo:</label>
+                    <select id="tamanhoAlvo">
+                        <option value="grande">Grande (Iniciante)</option>
+                        <option value="medio" selected>Médio (Cabeça Valorant)</option>
+                        <option value="pequeno">Pequeno (Avançado)</option>
+                    </select>
+                </div>
+
+                <div class="config-group">
+                    <label for="duracao">Duração (segundos):</label>
+                    <select id="duracao">
+                        <option value="30">30s</option>
+                        <option value="60" selected>60s</option>
+                        <option value="120">120s</option>
+                    </select>
+                </div>
             </div>
 
             <div class="controles">
-                <input type="text" id="playerName" placeholder="Seu nome" maxlength="20">
-                <button id="btnIniciar">Iniciar Jogo</button>
+                <input type="text" id="playerName" placeholder="Seu nick" maxlength="20">
+                <button id="btnIniciar">Iniciar Treino</button>
             </div>
 
             <div id="areaJogo">
                 <div id="mira"></div>
             </div>
 
-            <p class="mensagem" id="mensagemFinal"></p>
+            <div class="resultado" id="resultado"></div>
         </div>
 
         <aside class="placar-sidebar">
             <h2>🏆 Top 10</h2>
+            <div class="filtro-placar">
+                <select id="filtroPlacar">
+                    <option value="todos">Todos os modos</option>
+                    <option value="static">Static</option>
+                    <option value="flick">Flick</option>
+                    <option value="tracking">Tracking</option>
+                    <option value="strafe">Strafe</option>
+                </select>
+            </div>
             <div id="loadingPlacar" class="loading">Carregando...</div>
             <ol id="listaPlacar"></ol>
         </aside>
